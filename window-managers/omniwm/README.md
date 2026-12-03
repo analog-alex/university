@@ -12,11 +12,11 @@ OmniWM defaults.
 | --- | --- | --- | --- |
 | 1 | Dwindle | `Option+A` | `Option+Shift+A` |
 | 2 | Niri | `Option+S` | `Option+Shift+S` |
-| 3 | Dwindle | `Option+D` | `Option+Shift+D` |
+| 3 | Niri | `Option+D` | `Option+Shift+D` |
 | 4 | Dwindle | `Option+F` | `Option+Shift+F` |
 | 5 | Niri | `Option+G` | `Option+Shift+G` |
 | 6 | Niri | `Option+Z` | `Option+Shift+Z` |
-| 7 | Niri | `Option+X` | `Option+Shift+X` |
+| 7 | Dwindle | `Option+X` | `Option+Shift+X` |
 | 8 | Niri | `Option+C` | `Option+Shift+C` |
 | 9 | Niri | `Option+V` | `Option+Shift+V` |
 
@@ -28,7 +28,8 @@ OmniWM defaults.
 | --- | --- |
 | Focus left / down / up / right | `Option+J` / `Option+K` / `Option+I` / `Option+L` |
 | Move focused window left / down / up / right | `Option+Shift+J` / `Option+Shift+K` / `Option+Shift+I` / `Option+Shift+L` |
-| Focus previous window | `Option+Tab` |
+| Focus previous window | `Option+;` |
+| Toggle Quake terminal | `Option+Tab` |
 
 ## Dwindle workspaces
 

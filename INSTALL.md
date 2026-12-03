@@ -59,11 +59,6 @@ git clone https://github.com/NvChad/starter ~/.config/nvim && nvim
 
 #### Code Editors
 
-##### Cursor (VS Code Fork)
-```bash
-brew install --cask cursor
-```
-
 ##### Zed Editor
 ```bash
 brew install --cask zed
@@ -115,9 +110,12 @@ chmod +x ~/.config/oh-my-posh/switch-theme.sh
 ```
 
 Current themes in this repo:
+- `agnoster.omp.json`
+- `amor.omp.json`
 - `analog_nord.omp.json`
 - `local.omp.json`
 - `miguel.omp.json`
+- `pill.omp.json`
 
 ### 4. Configure Neovim
 
@@ -134,12 +132,6 @@ cp -r editors/nvim ~/.config/
 **Note**: This repo no longer maintains a `lua/custom` overlay. The previous "copy only custom layer" instructions are obsolete and have been removed. See `AGENTS.md` for `stylua` validation on this directory.
 
 ### 5. Configure Editors
-
-#### Cursor
-```bash
-mkdir -p "$HOME/Library/Application Support/Cursor/User"
-cp editors/cursor/keybindings.json "$HOME/Library/Application Support/Cursor/User/"
-```
 
 #### Zed
 ```bash
@@ -166,9 +158,6 @@ oh-my-posh --version
 
 # Check Neovim
 nvim --version
-
-# Check Cursor
-/Applications/Cursor.app/Contents/MacOS/Cursor --version
 
 # Check Zed
 zed --version

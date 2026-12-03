@@ -34,21 +34,6 @@
       "type": "prompt"
     },
     {
-      "alignment": "right",
-      "segments": [
-        {
-          "foreground": "#8aadf4",
-          "options": {
-            "precision": 1
-          },
-          "style": "plain",
-          "template": "CPU {{ round .Load1 .Precision }} | RAM {{ round .PhysicalPercentUsed .Precision }}% ",
-          "type": "sysinfo"
-        }
-      ],
-      "type": "prompt"
-    },
-    {
       "alignment": "left",
       "newline": true,
       "segments": [

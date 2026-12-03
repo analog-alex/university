@@ -17,11 +17,10 @@ No extra Cursor or Copilot instruction files exist here today.
 - Main branch: `master`
 - Repo type: docs + dotfiles/configs
 - No `package.json`, `Makefile`, `pyproject.toml`, `Cargo.toml`, `go.mod`, or CI config detected
-- `.agents/` contains agent skills, prompts, and tooling (synced via sync-configs.sh)
-- `editors/` contains Cursor, Zed, and Neovim config
+- `.agents/` contains own agent skills and the skill lockfile (synced via sync-configs.sh; third-party skills are not tracked)
+- `editors/` contains Zed, Neovim, and opencode config
 - `terminals/` contains Kitty and Oh My Posh config
 - `window-managers/` contains AeroSpace and OmniWM config
-- `status-bars/` contains SketchyBar config/scripts
 - `system/` contains system utility config such as Fastfetch
 - `laboratory/` contains language cheat sheets and docs
 
@@ -63,7 +62,7 @@ No extra Cursor or Copilot instruction files exist here today.
 - `python3 -m json.tool terminals/oh-my-posh/analog_nord.omp.json >/dev/null`
 - `python3 -m json.tool terminals/oh-my-posh/local.omp.json >/dev/null`
 - `python3 -m json.tool terminals/oh-my-posh/miguel.omp.json >/dev/null`
-- Do not use `json.tool` on `editors/cursor/keybindings.json` or `editors/zed/keymap.json`
+- Do not use `json.tool` on `editors/zed/settings.json` or `editors/zed/keymap.json`
 - Those files contain comments or trailing commas and behave like JSONC
 - Single-test equivalent for strict JSON: validate only the changed file
 
@@ -71,7 +70,6 @@ No extra Cursor or Copilot instruction files exist here today.
 - Run only if the relevant tool is installed
 - Version checks: `oh-my-posh --version`, `nvim --version`, `kitty --version`, `aerospace --version`, `zed --version`
 - AeroSpace reload after config edits: `aerospace reload-config`
-- SketchyBar refresh after bar/plugin edits: `sketchybar --update`
 - Docs-only changes usually need human review rather than a command
 
 ## How To Think About “Run One Test”
@@ -121,7 +119,7 @@ No extra Cursor or Copilot instruction files exist here today.
 - Check paths before copying, deleting, or mutating files
 - Print clear status messages in sync/update scripts
 - Match surrounding indentation instead of reformatting the whole file
-- In this repo, larger Bash utilities often use 4 spaces; compact plugin scripts often use 2
+- In this repo, larger Bash utilities often use 4 spaces; compact helper scripts often use 2
 
 ## JSON / JSONC / TOML
 - Match the target tool’s syntax expectations
@@ -148,6 +146,7 @@ No extra Cursor or Copilot instruction files exist here today.
 ## Git Notes
 - `CLAUDE.md` is git-ignored in this repo
 - `sync-configs.sh` is tracked and should change when sync behavior changes
+- Keep generated, third-party, and secret content out of the repo (see README)
 - `editors/nvim/lazy-lock.json` should only change when plugin versions intentionally change
 - Avoid incidental reformatting in unrelated files
 

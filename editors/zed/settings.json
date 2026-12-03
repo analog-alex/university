@@ -7,18 +7,11 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
-  "buffer_font_weight": 400.0,
-  "lsp": {
-    "roslyn": {
-      "binary": {
-        "env": {
-          "DOTNET_ROOT": "/opt/homebrew/opt/dotnet/libexec"
-        }
-      }
-    }
+  "title_bar": {
+    "show": "never",
   },
   "terminal": {
-    "font_family": "JetBrains Mono"
+    "font_family": "JetBrains Mono",
   },
   "disable_ai": false,
   "outline_panel": {
@@ -38,14 +31,14 @@
     "tool_permissions": {
       "tools": {
         "terminal": {
-          "default": "allow"
-        }
-      }
+          "default": "allow",
+        },
+      },
     },
     "inline_assistant_model": {
       "provider": "copilot_chat",
       "model": "claude-opus-4.5",
-      "enable_thinking": false
+      "enable_thinking": false,
     },
     "dock": "right",
     "default_profile": "write",
@@ -53,17 +46,18 @@
       "effort": "high",
       "enable_thinking": true,
       "provider": "copilot_chat",
-      "model": "gpt-6-luna",
+      "model": "claude-haiku-5.5",
     },
   },
   "show_edit_predictions": true,
   "base_keymap": "JetBrains",
   "vim_mode": true,
   "ui_font_size": 16,
-  "buffer_font_size": 12.0,
-  "buffer_font_family": "Nordwand Mono",
+  "buffer_font_size": 13,
+  "buffer_font_family": "Lyth Mono",
+  "buffer_font_weight": 400.0,
   "theme": "Rosé Pine",
-  "icon_theme": "Catppuccin Latte Monochrome",
+  "icon_theme": "Catppuccin Mocha",
   "buffer_font_features": {
     "liga": true,
   },
@@ -79,10 +73,10 @@
     "enabled": true,
   },
   "scrollbar": {
-    "show": "never"
+    "show": "never",
   },
   "cursor_animation": {
-    "enabled": true
+    "enabled": true,
   },
   "experimental.theme_overrides": {
     "syntax": {
@@ -90,7 +84,7 @@
         "font_style": "italic",
       },
       "type": {
-        "font_weight": 600,
+        "font_weight": 400,
         "font_style": "normal",
       },
       "keyword": {
