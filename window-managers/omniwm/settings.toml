@@ -2,7 +2,7 @@ schemaVersion = 5
 
 [appearance]
 mode = "dark"
-tabRailAppIcons = false
+tabRailAppIcons = true
 
 [borders]
 enabled = true
@@ -10,9 +10,9 @@ width = 2.0
 
 [borders.color]
 alpha = 1.0
-blue = 0.979300037944676
+blue = 0.9725218415260315
 green = 1.0
-red = 0.08458520228437894
+red = 0.0
 
 [borders.glow]
 enabled = false
@@ -46,7 +46,7 @@ maxTotalBytes = 67108864
 defaultSplitRatio = 1.0
 moveToRootStable = true
 singleWindowFit = "fill"
-smartSplit = true
+smartSplit = false
 splitWidthMultiplier = 1.0
 useGlobalGaps = true
 
@@ -66,10 +66,10 @@ fullscreenUsesOuterGaps = true
 size = 15.0
 
 [gaps.outer]
-bottom = 100.0
-left = 100.0
-right = 100.0
-top = 100.0
+bottom = 50.0
+left = 50.0
+right = 50.0
+top = 50.0
 
 [general]
 animationSpeed = 1.0
@@ -183,12 +183,12 @@ red = 0.3
 animationDuration = 0.2
 autoHide = false
 backgroundBlurRadius = 0
-backgroundEffect = "standardBlur"
+backgroundEffect = "glassRegular"
 enabled = true
 heightPercent = 50.0
 monitorMode = "focusedWindow"
-opacity = 1.0
-position = "top"
+opacity = 0.9
+position = "center"
 provider = "ghostty"
 widthPercent = 50.0
 
@@ -601,7 +601,7 @@ binding = "Option+L"
 id = "focus.right"
 
 [[hotkeys]]
-binding = "Option+Tab"
+binding = "Option+Semicolon"
 id = "focusPrevious"
 
 [[hotkeys]]
@@ -1169,7 +1169,7 @@ binding = "Unassigned"
 id = "toggleHiddenBarPanel"
 
 [[hotkeys]]
-binding = "Option+Grave"
+binding = "Option+Tab"
 id = "toggleQuakeTerminal"
 
 [[hotkeys]]
@@ -1222,7 +1222,7 @@ type = "main"
 
 [[workspaces]]
 id = "248AA883-2261-4D45-943C-79C0E46A232B"
-layoutType = "niri"
+layoutType = "dwindle"
 name = "4"
 
 [workspaces.monitorAssignment]
@@ -1237,7 +1237,6 @@ name = "5"
 type = "main"
 
 [[workspaces]]
-displayName = "❤️"
 id = "5953F2BF-A378-4266-91B2-287174C4FA4D"
 layoutType = "niri"
 name = "6"
@@ -1246,7 +1245,6 @@ name = "6"
 type = "main"
 
 [[workspaces]]
-displayName = "🚀"
 id = "A7D5E104-6985-4516-8ED5-07F144F2A33D"
 layoutType = "dwindle"
 name = "7"

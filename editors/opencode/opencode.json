@@ -23,21 +23,7 @@
       }
     }
   },
-  "provider": {
-    "xai": {
-      "models": {
-        "grok-composer-2.5-fast": {
-          "name": "Composer 2.5 Fast",
-          "attachment": true,
-          "tool_call": true,
-          "limit": {
-            "context": 256000,
-            "output": 256000
-          }
-        }
-      }
-    }
-  },
+  "plugins": ["-opencode.provider.ollama"],
   "mcp": {
     "linear-server": {
       "type": "remote",
@@ -54,7 +40,21 @@
       "command": ["npx", "-y", "@meshy-ai/meshy-mcp-server"],
       "enabled": true,
       "environment": {
-        "MESHY_API_KEY": "msy_XPPOldXvnPvaJtAoMfCG2kV10y3Eaikixhvz"
+        "MESHY_API_KEY": "{env:MESHY_API_KEY}"
+      }
+    },
+    "servers": {
+      "browse": {
+        "type": "local",
+        "command": [
+          "/Users/miguelalexandre/.local/bin/browse",
+          "mcp"
+        ],
+        "cwd": "/Users/miguelalexandre",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
       }
     }
   }

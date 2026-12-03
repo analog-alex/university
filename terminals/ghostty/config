@@ -2,9 +2,9 @@
 # APPEARANCE
 # ==============================================================================
 font-family = "JetBrains Mono"
-theme = "Catppuccin Macchiato"
-background-opacity = 0.9
-background-blur = true
+theme = "TokyoNight"
+background-opacity = 1.0
+background-blur = false
 window-padding-x = 10
 window-padding-y = 10
 window-padding-balance = true

@@ -12,6 +12,7 @@
       "ctrl-n": "project_panel::ToggleFocus",
       "shift shift": "file_finder::Toggle",
       "ctrl-shift-h": "multi_workspace::ToggleWorkspaceSidebar",
+      "ctrl-shift-t": "projects::OpenRecent",
     },
   },
   {
