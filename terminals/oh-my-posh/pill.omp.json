@@ -1,0 +1,151 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "alignment": "left",
+      "trailing_diamond": "\ue0b4",
+      "segments": [
+        {
+          "background": "#61AFEF",
+          "foreground": "#ffffff",
+          "leading_diamond": "\ue0b6",
+          "style": "diamond",
+          "template": " analogAlex ",
+          "trailing_diamond": "\ue0b4",
+          "type": "session"
+        },
+        {
+          "background": "#C678DD",
+          "foreground": "#ffffff",
+          "properties": {
+            "style": "folder"
+          },
+          "style": "diamond",
+          "template": " \ue5ff {{ .Path }} ",
+          "trailing_diamond": "\ue0b4",
+          "type": "path"
+        },
+        {
+          "background": "#95ffa4",
+          "foreground": "#193549",
+          "properties": {
+            "branch_icon": "\ue725 "
+          },
+          "style": "diamond",
+          "template": " {{ .HEAD }} ",
+          "trailing_diamond": "\ue0b4",
+          "type": "git"
+        },
+        {
+          "background": "#FBF0DF",
+          "foreground": "#193549",
+          "properties": {
+            "extensions": [
+              "bun.lockb",
+              "bun.lock",
+              "bunfig.toml"
+            ]
+          },
+          "style": "diamond",
+          "template": " \ue76f {{ .Full }} ",
+          "trailing_diamond": "\ue0b4",
+          "type": "bun"
+        },
+        {
+          "background": "#68A063",
+          "foreground": "#ffffff",
+          "style": "diamond",
+          "template": "{{ if not (or (glob \"bun.lock\") (glob \"bun.lockb\") (glob \"bunfig.toml\")) }} \ue718 {{ .Full }} {{ end }}",
+          "trailing_diamond": "\ue0b4",
+          "type": "node"
+        },
+        {
+          "background": "#7F52FF",
+          "foreground": "#ffffff",
+          "properties": {
+            "fetch_version": false
+          },
+          "style": "diamond",
+          "template": " \ue634 kotlin ",
+          "trailing_diamond": "\ue0b4",
+          "type": "kotlin"
+        },
+        {
+          "background": "#3882D2",
+          "foreground": "#ffffff",
+          "style": "diamond",
+          "template": "{{ if or (glob \"*.odin\") (glob \"ols.json\") (glob \"src/*.odin\") }} \uedea odin {{ end }}",
+          "trailing_diamond": "\ue0b4",
+          "type": "text"
+        },
+        {
+          "background": "#F7A41D",
+          "foreground": "#193549",
+          "style": "diamond",
+          "template": " \ue6a9 {{ .Full }} ",
+          "trailing_diamond": "\ue0b4",
+          "type": "zig"
+        },
+        {
+          "background": "#00599C",
+          "foreground": "#ffffff",
+          "style": "diamond",
+          "template": "{{ if or (glob \"*.cpp\") (glob \"*.cc\") (glob \"*.cxx\") (glob \"*.hpp\") (glob \"*.hh\") (glob \"CMakeLists.txt\") (glob \"src/*.cpp\") (glob \"src/*.cc\") }} \ue61d c++ {{ end }}",
+          "trailing_diamond": "\ue0b4",
+          "type": "text"
+        },
+        {
+          "background": "#FF6471",
+          "foreground": "#ffffff",
+          "properties": {
+            "display_mode": "context"
+          },
+          "style": "diamond",
+          "template": " \ue235 {{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }}{{ end }} ",
+          "trailing_diamond": "\ue0b4",
+          "type": "python"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "right",
+      "overflow": "hide",
+      "segments": [
+        {
+          "background": "#61AFEF",
+          "background_templates": [
+            "{{ if ge .PhysicalPercentUsed 85.0 }}#FF6471{{ else if ge .PhysicalPercentUsed 70.0 }}#E5C07B{{ end }}"
+          ],
+          "foreground": "#193549",
+          "leading_diamond": "\ue0b6",
+          "style": "diamond",
+          "template": " RAM {{ printf \"%.0f\" .PhysicalPercentUsed }}% ",
+          "trailing_diamond": "\ue0b4",
+          "type": "sysinfo"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "#61AFEF",
+          "style": "plain",
+          "template": "❯",
+          "type": "text"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "transient_prompt": {
+    "background": "transparent",
+    "foreground": "#61AFEF",
+    "template": "❯ "
+  },
+  "final_space": true,
+  "version": 4
+}
