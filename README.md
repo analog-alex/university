@@ -15,14 +15,13 @@ This repository serves as a centralized knowledge base and quick reference colle
 ```
 university/
 ├── sync-configs.sh           # Sync live system configs into the repo
-├── .agents/                  # Agent skills and tooling (synced)
-├── editors/                  # Cursor, Zed, Neovim (NvChad), opencode
+├── .agents/                  # Own agent skills + skill lockfile (synced)
+├── editors/                  # Zed, Neovim (NvChad), opencode
 ├── fonts/                    # Recommended fonts + list.md
 ├── git/                      # Git cheat sheet
 ├── keyboards/                # Dygma / hardware keyboard configs
 ├── laboratory/               # Language cheat sheets (Zig, Rust, TS, Kotlin, ...)
 ├── LICENSE
-├── status-bars/              # SketchyBar items + plugins
 ├── system/                   # Fastfetch and other system tools
 ├── terminals/                # Kitty, Ghostty, Oh My Posh themes + switcher
 ├── themes/                   # General theming notes
@@ -34,9 +33,19 @@ university/
 
 - **Language References**: Cheat sheets for Zig, Rust, TypeScript, Kotlin, and more
 - **Development Tools**: Git, multiple editors, and terminal setups
-- **macOS System Config**: AeroSpace, OmniWM, SketchyBar, Fastfetch, keyboard firmware
+- **macOS System Config**: AeroSpace, OmniWM, Fastfetch, keyboard layouts
 - **Config Syncing**: `sync-configs.sh` (now supports `--dry-run`)
 - **Agent-Friendly**: `AGENTS.md` defines validation commands per file type
+
+## What Stays Out of the Repo
+
+Only hand-maintained files are kept. `sync-configs.sh` leaves these alone:
+
+- Third-party agent skills: reinstall them from the sources in `.agents/.skill-lock.json`
+- OmniWM's generated `shell/default/` and `omniwm.d.luau`
+- The NvChad starter `README.md` and `LICENSE`
+- Zed theme files
+- Secrets: reference environment variables, such as `{env:MESHY_API_KEY}` in the opencode config
 
 ## Validation Quick Checks
 
