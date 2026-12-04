@@ -1,0 +1,383 @@
+#!/usr/bin/env bash
+
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+export LANG="en_US.UTF-8"
+export LC_ALL="en_US.UTF-8"
+
+CONFIG_DIR="$HOME/.config/sketchybar"
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+
+source "$CONFIG_DIR/colors.sh"
+
+##### Bar Appearance #####
+bar=(
+  position=top
+  height=32
+  margin=12
+  y_offset=8
+  corner_radius=10
+  blur_radius=20
+  color="$BAR_COLOR"
+  border_color="$BAR_BORDER_COLOR"
+  border_width=1
+  padding_left=10
+  padding_right=10
+  sticky=on
+  topmost=off
+  display=all
+)
+
+sketchybar --bar "${bar[@]}"
+
+##### Defaults #####
+default=(
+  padding_left=4
+  padding_right=4
+  icon.font="OpenMono Nerd:Regular:14.0"
+  icon.color="$ACCENT_COLOR"
+  icon.padding_left=6
+  icon.padding_right=4
+  label.font="Geist Mono:Medium:12.0"
+  label.color="$TEXT_COLOR"
+  label.padding_left=4
+  label.padding_right=6
+  background.corner_radius=6
+  background.height=22
+  background.drawing=off
+)
+
+sketchybar --default "${default[@]}"
+
+##### Events #####
+sketchybar --add event theme_change "AppleInterfaceThemeChangedNotification"
+sketchybar --add event omniwm_workspace_change
+sketchybar --add event omniwm_focus_change
+sketchybar --add event omniwm_layout_change
+sketchybar --add event omniwm_gap_change
+
+# Hidden watcher: updates bar & item colors instantly when macOS switches Light/Dark mode
+sketchybar --add item theme_watcher left \
+           --set theme_watcher \
+                 drawing=off \
+                 updates=on \
+                 script="$PLUGIN_DIR/theme.sh" \
+           --subscribe theme_watcher theme_change system_woke
+
+##### Left: Apple Menu #####
+POPUP_OFF="sketchybar --set apple popup.drawing=off"
+
+sketchybar --add item apple left \
+           --set apple \
+                 icon="" \
+                 icon.font="OpenMono Nerd:Regular:19.0" \
+                 icon.color="$APPLE_LOGO_COLOR" \
+                 icon.y_offset=2 \
+                 icon.padding_left=9 \
+                 icon.padding_right=9 \
+                 label.drawing=off \
+                 padding_left=0 \
+                 padding_right=7 \
+                 popup.background.color="$POPUP_BG_COLOR" \
+                 popup.background.border_color="$BAR_BORDER_COLOR" \
+                 popup.background.border_width=1 \
+                 popup.background.corner_radius=8 \
+                 popup.blur_radius=20 \
+                 popup.topmost=on \
+                 popup.y_offset=4 \
+                 script="$PLUGIN_DIR/apple.sh" \
+                 click_script="sketchybar --set apple popup.drawing=toggle" \
+           --subscribe apple mouse.exited.global
+
+sketchybar --add item apple.prefs popup.apple \
+           --set apple.prefs \
+                 icon="" \
+                 icon.padding_left=10 \
+                 icon.padding_right=8 \
+                 label="Preferences" \
+                 label.padding_right=12 \
+                 click_script="open -a 'System Settings'; $POPUP_OFF"
+
+sketchybar --add item apple.activity popup.apple \
+           --set apple.activity \
+                 icon="" \
+                 icon.padding_left=10 \
+                 icon.padding_right=8 \
+                 label="Activity Monitor" \
+                 label.padding_right=12 \
+                 click_script="open -a 'Activity Monitor'; $POPUP_OFF"
+
+sketchybar --add item apple.lock popup.apple \
+           --set apple.lock \
+                 icon="" \
+                 icon.padding_left=10 \
+                 icon.padding_right=8 \
+                 label="Lock Screen" \
+                 label.padding_right=12 \
+                 click_script="pmset displaysleepnow; $POPUP_OFF"
+
+sketchybar --add item apple.reload popup.apple \
+           --set apple.reload \
+                 icon="" \
+                 icon.padding_left=10 \
+                 icon.padding_right=8 \
+                 label="Reload Bar" \
+                 label.padding_right=12 \
+                 click_script="$POPUP_OFF; sketchybar --reload"
+
+##### Left: OmniWM Workspaces (1-9) with App Icons & Clear Pill Separation #####
+for ws in 1 2 3 4 5 6 7 8 9; do
+  sketchybar --add item "workspace.$ws" left \
+             --set "workspace.$ws" \
+                   icon="$ws" \
+                   icon.font="Geist Mono:SemiBold:12.0" \
+                   icon.padding_left=6 \
+                   icon.padding_right=6 \
+                   icon.color="$DIM_COLOR" \
+                   label="" \
+                   label.drawing=off \
+                   label.font="sketchybar-app-font:Regular:14.0" \
+                   label.color="$MUTED_COLOR" \
+                   label.padding_left=3 \
+                   label.padding_right=8 \
+                   label.y_offset=-1 \
+                   padding_left=3 \
+                   padding_right=3 \
+                   background.corner_radius=7 \
+                   background.height=22 \
+                   background.border_width=1 \
+                   background.border_color=0x00000000 \
+                   background.drawing=off \
+                   click_script="/opt/homebrew/bin/omniwmctl workspace focus-name $ws"
+done
+
+# Hidden controller item: queries OmniWM once and batch-updates all workspaces + layout
+sketchybar --add item omniwm_controller left \
+           --set omniwm_controller \
+                 drawing=off \
+                 updates=on \
+                 script="$PLUGIN_DIR/omniwm_workspaces.sh" \
+           --subscribe omniwm_controller omniwm_workspace_change omniwm_layout_change
+
+##### Left: OmniWM Settings & Layout #####
+sketchybar --add item omniwm_settings left \
+           --set omniwm_settings \
+                 icon="" \
+                 icon.font="OpenMono Nerd:Regular:22.0" \
+                 icon.color="$MUTED_COLOR" \
+                 icon.y_offset=1 \
+                 icon.padding_left=5 \
+                 icon.padding_right=5 \
+                 label.drawing=off \
+                 background.drawing=on \
+                 background.color="$ITEM_BG_COLOR" \
+                 background.border_color="$ITEM_BORDER_COLOR" \
+                 background.border_width=1 \
+                 click_script="$PLUGIN_DIR/omniwm_settings.sh"
+
+sketchybar --add item layout left \
+           --set layout \
+                 icon="󰕰" \
+                 icon.color="$ACCENT_COLOR" \
+                 icon.padding_left=8 \
+                 icon.padding_right=4 \
+                 label="niri" \
+                 label.font="Geist Mono:Medium:11.0" \
+                 label.color="$ACCENT_COLOR" \
+                 label.padding_left=2 \
+                 label.padding_right=8 \
+                 background.drawing=on \
+                 background.color="$ACCENT_BG_COLOR" \
+                 background.border_color="$BAR_BORDER_COLOR" \
+                 background.border_width=1 \
+                 click_script="/opt/homebrew/bin/omniwmctl command toggle-workspace-layout"
+
+##### Center: Active App #####
+sketchybar --add item front_app center \
+           --set front_app \
+                 icon="" \
+                 icon.color="$MUTED_COLOR" \
+                 icon.padding_left=7 \
+                 icon.padding_right=5 \
+                 icon.background.drawing=off \
+                 icon.background.image.scale=0.55 \
+                 label.font="Geist Mono:Medium:12.0" \
+                 label.color="$TEXT_COLOR" \
+                 label.padding_left=2 \
+                 label.padding_right=8 \
+                 label.max_chars=36 \
+                 background.drawing=on \
+                 background.color="$ITEM_BG_COLOR" \
+                 script="$PLUGIN_DIR/front_app.sh" \
+           --subscribe front_app front_app_switched omniwm_focus_change omniwm_workspace_change
+
+##### Right: Clock, Gap Preset Cycler & Sound Control #####
+status_pill=(
+  background.drawing=on
+  background.color="$ITEM_BG_COLOR"
+  background.border_color="$ITEM_BORDER_COLOR"
+  background.border_width=1
+  background.height=24
+  background.corner_radius=7
+)
+
+stat_divider=(
+  width=1
+  padding_left=0
+  padding_right=0
+  icon.drawing=off
+  label.drawing=off
+  background.drawing=on
+  background.color="$ITEM_BORDER_COLOR"
+  background.height=12
+  background.corner_radius=0
+)
+
+sketchybar --add item clock right \
+           --set clock \
+                 "${status_pill[@]}" \
+                 padding_left=10 \
+                 icon="" \
+                 icon.color="$ACCENT_COLOR" \
+                 icon.padding_left=8 \
+                 icon.padding_right=5 \
+                 label.font="Geist Mono:Medium:12.0" \
+                 label.color="$TEXT_COLOR" \
+                 label.padding_left=2 \
+                 label.padding_right=8 \
+                 update_freq=10 \
+                 script="$PLUGIN_DIR/clock.sh"
+
+sketchybar --add item sys_disk right \
+           --set sys_disk \
+                 icon="" \
+                 icon.color="$ACCENT_COLOR" \
+                 icon.padding_left=7 \
+                 icon.padding_right=4 \
+                 label="…" \
+                 label.font="Geist Mono:Medium:11.5" \
+                 label.color="$TEXT_COLOR" \
+                 label.padding_left=0 \
+                 label.padding_right=8 \
+                 padding_left=0 \
+                 padding_right=0 \
+                 click_script="open -a 'Activity Monitor'"
+
+sketchybar --add item sysinfo.divider.disk right \
+           --set sysinfo.divider.disk "${stat_divider[@]}"
+
+sketchybar --add item sys_gpu right \
+           --set sys_gpu \
+                 icon="󰘚" \
+                 icon.color="$ACCENT_COLOR" \
+                 icon.padding_left=7 \
+                 icon.padding_right=4 \
+                 label="…" \
+                 label.font="Geist Mono:Medium:11.5" \
+                 label.color="$TEXT_COLOR" \
+                 label.padding_left=0 \
+                 label.padding_right=7 \
+                 padding_left=0 \
+                 padding_right=0 \
+                 click_script="open -a 'Activity Monitor'"
+
+sketchybar --add item sysinfo.divider.gpu right \
+           --set sysinfo.divider.gpu "${stat_divider[@]}"
+
+sketchybar --add item sys_cpu right \
+           --set sys_cpu \
+                 icon="" \
+                 icon.color="$ACCENT_COLOR" \
+                 icon.padding_left=8 \
+                 icon.padding_right=4 \
+                 label="…" \
+                 label.font="Geist Mono:Medium:11.5" \
+                 label.color="$TEXT_COLOR" \
+                 label.padding_left=0 \
+                 label.padding_right=7 \
+                 padding_left=0 \
+                 padding_right=0 \
+                 update_freq=3 \
+                 script="$PLUGIN_DIR/sysinfo.sh" \
+                 click_script="open -a 'Activity Monitor'"
+
+sketchybar --add bracket sysinfo_bracket sys_cpu sys_gpu sys_disk \
+           --set sysinfo_bracket "${status_pill[@]}"
+
+sketchybar --add item gap right \
+           --set gap \
+                 "${status_pill[@]}" \
+                 padding_left=5 \
+                 padding_right=10 \
+                 icon="" \
+                 icon.color="$ACCENT_COLOR" \
+                 icon.padding_left=8 \
+                 icon.padding_right=5 \
+                 label="medium" \
+                 label.font="Geist Mono:Medium:11.5" \
+                 label.color="$MUTED_COLOR" \
+                 label.padding_left=2 \
+                 label.padding_right=8 \
+                 update_freq=5 \
+                 script="$PLUGIN_DIR/gap.sh" \
+                 click_script="$PLUGIN_DIR/gap.sh cycle" \
+           --subscribe gap omniwm_gap_change omniwm_workspace_change
+
+sketchybar --add item volume right \
+           --set volume \
+                 "${status_pill[@]}" \
+                 padding_right=5 \
+                 icon="󰕾" \
+                 icon.color="$ACCENT_COLOR" \
+                 icon.padding_left=8 \
+                 icon.padding_right=5 \
+                 label="0%" \
+                 label.font="Geist Mono:Medium:12.0" \
+                 label.color="$TEXT_COLOR" \
+                 label.padding_left=2 \
+                 label.padding_right=8 \
+                 popup.align=right \
+                 popup.background.color="$POPUP_BG_COLOR" \
+                 popup.background.border_color="$BAR_BORDER_COLOR" \
+                 popup.background.border_width=1 \
+                 popup.background.corner_radius=8 \
+                 popup.blur_radius=20 \
+                 popup.topmost=on \
+                 popup.y_offset=4 \
+                 script="$PLUGIN_DIR/volume.sh" \
+                 click_script="$PLUGIN_DIR/volume_popup.sh toggle" \
+           --subscribe volume volume_change mouse.scrolled mouse.exited.global
+
+sketchybar --add slider volume.slider popup.volume 180 \
+           --set volume.slider \
+                 padding_left=10 \
+                 padding_right=10 \
+                 icon.drawing=off \
+                 label.drawing=off \
+                 slider.highlight_color="$ACCENT_COLOR" \
+                 slider.background.height=7 \
+                 slider.background.corner_radius=5 \
+                 slider.background.color="$SLIDER_TRACK_COLOR" \
+                 slider.knob="●" \
+                 slider.knob.font="Helvetica Neue:Bold:22.0" \
+                 slider.knob.color=0xfffafcfa \
+                 slider.knob.shadow.drawing=on \
+                 slider.knob.shadow.color=0x80000000 \
+                 slider.knob.shadow.angle=270 \
+                 slider.knob.shadow.distance=1 \
+                 script="$PLUGIN_DIR/volume_popup.sh slider" \
+           --subscribe volume.slider mouse.clicked mouse.entered mouse.exited
+
+##### Start OmniWM IPC Event Bridge (detached into its own session) #####
+python3 -c '
+import subprocess, sys
+subprocess.Popen(
+    [sys.argv[1]],
+    stdin=subprocess.DEVNULL,
+    stdout=subprocess.DEVNULL,
+    stderr=subprocess.DEVNULL,
+    start_new_session=True,
+)
+' "$PLUGIN_DIR/omniwm_bridge.sh"
+
+##### Render Initial State #####
+sketchybar --update
