@@ -41,6 +41,7 @@ DIRECTORY_MAPPINGS=(
     "$HOME/.config/nvim|editors/nvim"
     "$HOME/.config/aerospace|window-managers/aerospace"
     "$HOME/.config/omniwm|window-managers/omniwm"
+    "$HOME/.config/sketchybar|status-bars/sketchybar"
     "$HOME/.config/ghostty|terminals/ghostty"
     "$HOME/.config/fastfetch|system/fastfetch"
     "$HOME/.config/zed|editors/zed"

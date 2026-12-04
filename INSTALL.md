@@ -23,6 +23,14 @@ brew tap FelixKratz/formulae
 brew install borders
 ```
 
+### SketchyBar Status Bar
+
+```bash
+brew tap FelixKratz/formulae
+brew install sketchybar jq switchaudio-osx
+brew install --cask font-geist-mono font-sketchybar-app-font
+```
+
 ### Terminal Tools
 
 #### Kitty Terminal
@@ -137,6 +145,14 @@ cp -r editors/nvim ~/.config/
 ```bash
 mkdir -p ~/.config/zed
 cp editors/zed/keymap.json ~/.config/zed/
+```
+
+### 6. Configure SketchyBar
+Also ensure `OpenMono Nerd` is installed alongside `Geist Mono` and `sketchybar-app-font`, then deploy the configuration and start the service:
+
+```bash
+cp -r status-bars/sketchybar ~/.config/
+brew services start sketchybar
 ```
 
 ## Verification
