@@ -63,7 +63,7 @@
 
       // override things
       "ctrl-n": "project_panel::ToggleFocus",
-      "ctrl-l": "workspace::ToggleRightDock",
+      "ctrl-l": "agent::ToggleFocus",
       "ctrl-shift-n": "project_panel::ToggleFocus",
       "ctrl-shift-l": "agent::ToggleFocus",
 
@@ -124,7 +124,7 @@
     "context": "AssistantPanel || AgentPanel",
     "bindings": {
       "ctrl-shift-w": "workspace::ToggleRightDock",
-      "ctrl-l": "workspace::ToggleRightDock",
+      "ctrl-l": "agent::ToggleFocus",
       "ctrl-shift-l": "workspace::ActivatePreviousPane",
       "escape": "workspace::ActivatePreviousPane",
       "ctrl-shift-i": "agent::ToggleProfileSelector",
