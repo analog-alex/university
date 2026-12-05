@@ -124,7 +124,7 @@
     "context": "AssistantPanel || AgentPanel",
     "bindings": {
       "ctrl-shift-w": "workspace::ToggleRightDock",
-      "ctrl-l": "agent::ToggleFocus",
+      "ctrl-l": "workspace::ToggleRightDock",
       "ctrl-shift-l": "workspace::ActivatePreviousPane",
       "escape": "workspace::ActivatePreviousPane",
       "ctrl-shift-i": "agent::ToggleProfileSelector",
