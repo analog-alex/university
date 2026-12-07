@@ -22,6 +22,7 @@ university/
 ├── keyboards/                # Dygma / hardware keyboard configs
 ├── laboratory/               # Language cheat sheets (Zig, Rust, TS, Kotlin, ...)
 ├── LICENSE
+├── status-bars/              # SketchyBar config, palette, and plugins
 ├── system/                   # Fastfetch and other system tools
 ├── terminals/                # Kitty, Ghostty, Oh My Posh themes + switcher
 ├── themes/                   # General theming notes
@@ -33,7 +34,7 @@ university/
 
 - **Language References**: Cheat sheets for Zig, Rust, TypeScript, Kotlin, and more
 - **Development Tools**: Git, multiple editors, and terminal setups
-- **macOS System Config**: AeroSpace, OmniWM, Fastfetch, keyboard layouts
+- **macOS System Config**: AeroSpace, OmniWM, SketchyBar, Fastfetch, keyboard layouts
 - **Config Syncing**: `sync-configs.sh` (now supports `--dry-run`)
 - **Agent-Friendly**: `AGENTS.md` defines validation commands per file type
 

@@ -21,6 +21,7 @@ No extra Cursor or Copilot instruction files exist here today.
 - `editors/` contains Zed, Neovim, and opencode config
 - `terminals/` contains Kitty and Oh My Posh config
 - `window-managers/` contains AeroSpace and OmniWM config
+- `status-bars/` contains SketchyBar config and plugins
 - `system/` contains system utility config such as Fastfetch
 - `laboratory/` contains language cheat sheets and docs
 
@@ -70,6 +71,7 @@ No extra Cursor or Copilot instruction files exist here today.
 - Run only if the relevant tool is installed
 - Version checks: `oh-my-posh --version`, `nvim --version`, `kitty --version`, `aerospace --version`, `zed --version`
 - AeroSpace reload after config edits: `aerospace reload-config`
+- SketchyBar reload after config/plugin edits: `sketchybar --reload`
 - Docs-only changes usually need human review rather than a command
 
 ## How To Think About “Run One Test”
